@@ -1,0 +1,456 @@
+/* Identidade visual azul-marinho e turquesa, sem dependências externas. */
+
+/* Define as cores principais utilizadas em todo o sistema. */
+:root {
+  --marinho: #0b344f;
+  --escuro: #10283e;
+  --turquesa: #008b91;
+  --agua: #12e0da;
+  --fundo: #eaf2f7;
+  --borda: #bed0df;
+  --branco: #f9fcfe;
+}
+
+/* Aplica o dimensionamento padrão a todos os elementos. */
+* {
+  box-sizing: border-box;
+}
+
+/* Configura o fundo, a fonte e as cores gerais da página. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--escuro);
+  background: linear-gradient(155deg, #edf4f8 70%, #c4edf0 70%, #00a9b3 100%);
+}
+
+/* Cabeçalho principal com identidade visual da transportadora. */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-content: space-between;
+  padding: 22px 3%;
+  color: white;
+  background: linear-gradient(135deg, #102e48 55%, #007d8c 55%, #09314d 100%);
+  border-bottom: 4px solid #16d5d3;
+}
+
+/* Organiza o logotipo e o nome da transportadora. */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.marca img {
+  width: 105px;
+}
+
+.marca div {
+  border-left: 2px solid #c3e3ef;
+  padding-left: 20px;
+}
+
+h1 {
+  font-size: clamp(23px, 3vw, 42px);
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.marca p {
+  color: var(--agua);
+  font-size: 23px;
+  font-weight: bold;
+  font-style: italic;
+  margin: 4px 0 0;
+}
+
+/* Estiliza os indicadores de identificação e porta do sistema. */
+.selo,
+.porta {
+  border-radius: 40px;
+  padding: 14px 22px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.selo {
+  border: 2px solid #d6eef6;
+}
+
+.porta {
+  background: var(--agua);
+  color: #062d40;
+}
+
+/* Define a área principal e limita sua largura máxima. */
+main {
+  max-width: 1600px;
+  margin: auto;
+  padding: 24px 2% 40px;
+}
+
+/* Organiza os cartões de gerenciamento e listagem em colunas. */
+.painel {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+  gap: 20px;
+}
+
+/* Estilo padrão dos cartões de conteúdo. */
+.cartao {
+  background: linear-gradient(150deg, #fbfdff, #f0f6fa);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  box-shadow: 0 9px 23px #163d5720;
+  overflow: hidden;
+}
+
+.gerenciamento,
+.listagem {
+  padding: 24px;
+}
+
+/* Formatação dos títulos e identificação visual das seções. */
+h2 {
+  margin: 0 0 24px;
+  font-size: clamp(20px, 2.1vw, 30px);
+  letter-spacing: -0.5px;
+}
+
+.gerenciamento h2,
+.listagem h2 {
+  border-left: 6px solid #00b7bd;
+  padding-left: 12px;
+}
+
+/* Estiliza os campos do formulário. */
+label {
+  display: block;
+  font-weight: bold;
+  margin: 16px 0 7px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #9eb5c8;
+  background: #fff;
+  border-radius: 9px;
+  font: inherit;
+  color: inherit;
+}
+
+/* Diferencia os campos que não podem ser editados. */
+input[readonly] {
+  background: #e7f0f5;
+}
+
+/* Estilo padrão dos botões e seus efeitos de interação. */
+button {
+  border: 1px solid transparent;
+  border-radius: 28px;
+  padding: 13px 17px;
+  background: var(--marinho);
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #165574;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Destaca os campos e botões quando recebem foco pelo teclado. */
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #00a9b3;
+  outline-offset: 2px;
+}
+
+form button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* Variações de cores dos botões. */
+.destaque {
+  background: #007e83;
+}
+
+.secundario {
+  background: transparent;
+  color: var(--marinho);
+  border-color: var(--marinho);
+}
+
+.secundario:hover:not(:disabled) {
+  background: #dbeef4;
+}
+
+/* Organiza o título e o botão de atualização da tabela. */
+.titulo-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.titulo-linha h2 {
+  margin: 0;
+}
+
+.titulo-linha button {
+  white-space: nowrap;
+}
+
+/* Permite rolagem quando a tabela ultrapassa o espaço disponível. */
+.tabela-area {
+  overflow: auto;
+  max-height: 440px;
+  min-height: 280px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+/* Estilização da tabela de entregas. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+}
+
+th {
+  background: var(--marinho);
+  color: white;
+  padding: 15px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+td {
+  padding: 13px 12px;
+  overflow-wrap: anywhere;
+}
+
+tbody tr:nth-child(even) {
+  background: #e3edf5;
+}
+
+/* Destaca a linha da entrega selecionada. */
+tbody tr.selecionada {
+  background: #c5eeef;
+  outline: 2px solid #008b91;
+  outline-offset: -2px;
+}
+
+/* Botão utilizado para selecionar uma entrega pelo ID. */
+.id-botao {
+  border-radius: 7px;
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--marinho);
+  border: 1px solid #9eb5c8;
+}
+
+.id-botao:hover:not(:disabled) {
+  background: #c5eeef;
+}
+
+/* Indicadores visuais das situações das entregas. */
+.situacao {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.aguardando_coleta {
+  background: #ffe4a3;
+  color: #654400;
+}
+
+.em_transporte {
+  background: #c4e4ff;
+  color: #104975;
+}
+
+.entregue {
+  background: #c7efd6;
+  color: #17633b;
+}
+
+/* Estiliza mensagens de orientação, sucesso e erro. */
+#mensagem,
+.instrucao {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #486278;
+  margin-bottom: 0;
+}
+
+#mensagem.erro {
+  color: #a02532;
+}
+
+#mensagem.sucesso {
+  color: #17633b;
+}
+
+/* Área de demonstração da comunicação com o Web Service. */
+.comunicacao {
+  margin-top: 24px;
+}
+
+.faixa {
+  padding: 18px 24px;
+  background: var(--marinho);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.faixa h2,
+.faixa p {
+  margin: 0;
+}
+
+.faixa h2 span {
+  font-size: 0.8em;
+}
+
+/* Organiza o painel de respostas HTTP e as informações da API. */
+.comunicacao-corpo {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  padding: 20px;
+}
+
+/* Exibe as requisições e respostas recebidas da API. */
+pre {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--borda);
+  background: #e7eff6;
+  border-radius: 12px;
+  min-height: 140px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.5 Consolas,
+    monospace;
+}
+
+/* Cartão lateral com o endereço e as rotas disponíveis da API. */
+aside {
+  background: #d9f3f3;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+aside h3 {
+  margin: 0 0 8px;
+}
+
+aside p {
+  margin: 6px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+aside b {
+  color: #006f76;
+}
+
+/* Ajusta o layout para telas médias e dispositivos menores. */
+@media (max-width: 1000px) {
+  .selo {
+    display: none;
+  }
+
+  .painel {
+    grid-template-columns: 1fr;
+  }
+
+  .comunicacao-corpo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Adapta o cabeçalho, cartões e tabela para celulares. */
+@media (max-width: 560px) {
+  .cabecalho {
+    gap: 8px;
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+
+  .marca img {
+    width: 62px;
+  }
+
+  .marca {
+    gap: 10px;
+  }
+
+  .marca div {
+    padding-left: 10px;
+  }
+
+  .marca p {
+    font-size: 17px;
+  }
+
+  .porta {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .gerenciamento,
+  .listagem {
+    padding: 16px;
+  }
+
+  .titulo-linha {
+    flex-wrap: wrap;
+  }
+
+  /* Mantém a tabela legível, permitindo rolagem horizontal. */
+  table {
+    min-width: 650px;
+  }
+
+  .faixa {
+    padding: 16px;
+  }
+
+  .comunicacao-corpo {
+    padding: 12px;
+  }
+}

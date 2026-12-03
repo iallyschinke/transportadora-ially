@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erro 500</title>
+  <link rel="stylesheet" href="/erro.css">
+</head>
+<body>
+  <!-- Página de erro compartilhada pelos sistemas. -->
+  <main>
+    <h1>ERRO 500</h1>
+    <p>Erro interno do servidor.</p>
+    <img src="/img/erro-explosao.webp" alt="Pessoa sendo arremessada para trás por uma explosão no computador">
+    <a href="/">Voltar à página inicial</a>
+  </main>
+</body>
+</html>

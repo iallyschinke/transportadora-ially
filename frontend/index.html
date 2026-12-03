@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- Configurações básicas da página e compatibilidade com dispositivos. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Transportadora | Ially &amp; Kennedy</title>
+
+    <!-- Ícone e arquivo de estilos da aplicação. -->
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Carrega as configurações da API e o JavaScript da interface. -->
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Cabeçalho com identidade visual e informações do sistema. -->
+    <header class="cabecalho">
+      <div class="marca">
+        <img src="img/logo.svg" alt="" />
+        <div>
+          <h1>TRANSPORTADORA</h1>
+          <p>Ially &amp; Kennedy</p>
+        </div>
+      </div>
+      <span class="selo">Sistema de entregas</span>
+      <span class="porta">Porta: 3002</span>
+    </header>
+
+    <main>
+      <div class="painel">
+        <!-- Área responsável pela consulta e atualização das entregas. -->
+        <section class="cartao gerenciamento">
+          <h2>Gerenciar entrega</h2>
+
+          <form id="formEntrega">
+            <label for="entregaId">ID da entrega</label>
+            <input
+              id="entregaId"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Informe ou selecione na tabela"
+              required
+            />
+
+            <label for="situacao">Situação da entrega</label>
+            <input id="situacao" value="Selecione uma entrega" readonly />
+
+            <!-- Botões utilizados para consultar e atualizar a entrega. -->
+            <button type="submit" id="consultar" class="secundario">
+              Consultar entrega
+            </button>
+            <button type="button" id="coletar" disabled>
+              Registrar coleta
+            </button>
+            <button type="button" id="concluir" class="destaque" disabled>
+              Concluir entrega
+            </button>
+          </form>
+
+          <!-- Exibe mensagens de sucesso ou erro para o usuário. -->
+          <p id="mensagem" role="status" aria-live="polite">
+            Selecione uma entrega para gerenciar.
+          </p>
+        </section>
+
+        <!-- Tabela que apresenta as entregas recebidas da API. -->
+        <section class="cartao listagem">
+          <div class="titulo-linha">
+            <h2>Entregas registradas</h2>
+            <button id="atualizar" class="secundario">↻ Atualizar lista</button>
+          </div>
+
+          <div class="tabela-area">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Pedido</th>
+                  <th>Cliente</th>
+                  <th>Endereço</th>
+                  <th>Situação</th>
+                </tr>
+              </thead>
+
+              <!-- O JavaScript preenche esta área com os dados recebidos. -->
+              <tbody id="listaEntregas">
+                <tr>
+                  <td colspan="5">Aguardando consulta...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="instrucao">
+            Selecione o ID na tabela para gerenciar a entrega.
+          </p>
+        </section>
+      </div>
+
+      <!-- Painel utilizado para demonstrar a comunicação HTTP e JSON. -->
+      <section class="cartao comunicacao">
+        <div class="faixa">
+          <h2>Web Service <span>(Porta 3000)</span></h2>
+          <p>Comunicação entre Lanchonete (3001) e Transportadora (3002)</p>
+        </div>
+
+        <div class="comunicacao-corpo">
+          <!-- Exibe as requisições enviadas e as respostas recebidas da API. -->
+          <pre id="resultado" aria-live="polite">Aguardando requisições...</pre>
+
+          <!-- Apresenta o endereço da API e suas principais rotas. -->
+          <aside>
+            <h3>API REST</h3>
+            <p id="enderecoApi"></p>
+            <p><b>POST</b> /entregas — solicitar</p>
+            <p><b>GET</b> /entregas — listar</p>
+            <p><b>GET</b> /entregas/:id — consultar</p>
+            <p><b>PATCH</b> /entregas/:id — atualizar</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
