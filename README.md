@@ -1,4 +1,4 @@
-# Transportadora — Ially & Agnelo
+# Transportadora — Ially
 
 Sistema independente da lanchonete. Interface azul-marinho e turquesa em HTML, CSS e JavaScript; Node.js + Express no backend. Dados fictícios armazenados somente em array na memória do Web Service. Reiniciar apaga as entregas.
 
